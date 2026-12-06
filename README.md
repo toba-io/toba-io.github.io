@@ -42,6 +42,8 @@ node scripts/check_autoplay.mjs
 
 ## Publish
 
+**Review before publication (Israel, 19 November 2026):** prepare changes locally and keep the localhost preview available for Israel to review. Do not push to GitHub or otherwise publish until Israel explicitly approves that revision. This supersedes automatic publication after edits.
+
 This repository uses GitHub Pages: deploy from the `main` branch, repository root. `.nojekyll` bypasses Jekyll processing. Commit and push edits to update the public site.
 
 ```powershell
@@ -142,3 +144,12 @@ Research now has exactly two project-style entries. The main study has flow-batt
 ## Main research narrative order (19 November 2026)
 
 Israel requests a chronological account without explicit calendar dates: model foundations and measured fits, Simulink structure, CAD and physical cell, then the current synthetic study, then experimental dataset analysis. These sections are visible directly. The older protocol-design identification study on a different dataset, earlier manuscript/report listing and dated progress timeline are removed from this page. Current results are limited to 1_he_synthetic_test.ipynb and 1_naf117_data.ipynb, plus the clearly scoped model-fade check already recorded. Synthetic figures include the known-truth data, voltage replay, parameter errors and loss map; a true-versus-estimated table uses the notebook's saved results_headline.csv (set 0, centre start, approaches A/C). The measured section includes all four notebook plots and a selected-cycle table sourced from cycle_summary.csv. No fits or notebooks are rerun, and no raw notebook or dataset is published.
+
+## 7 December 2026 main-research update
+
+Israel asked for a shorter Nafion-117 account focused on key results, the new plate media, and the synthetic study brought to at least stage 2. This supersedes the 19 November choice to show all four measured plots and both synthetic tables.
+
+- **Nafion 117:** protocol, the 87 % fade (cycles 1 to 51), the 0D model's limit of about 56 % over 300 parameter sets, and the disassembly finding. Israel stated that the previous plate let electrolyte reach the current collector; copper as a cause of the fade is stated as unconfirmed. Only the capacity/efficiency figure stays; the voltage-time, selected-curve and rest/OCV figures and the selected-cycle table are off the page, their files retained.
+- **New media** (originals untouched, metadata removed): camphoto_1254324197 (collectors after the Nafion-117 run), IMG_2253.MOV (CNC milling of the new bipolar plates for the main and OCV cells, made with Ilya Khristoforov from material of an old disassembled industrial setup), camphoto_758783491 (collectors after the next test). Photos are 1125 × 1500 WebP. The clip is silent H.264 at 2× speed, 720 × 1280, 30 fps; it is OpenH264 Constrained Baseline because the only ffmpeg on this machine (Ansys) has no libx264. The three items sit in one row on desktop (`.three-media`, one CSS rule) and stack on mobile.
+- **Synthetic study:** stage 1 condensed to one paragraph and the loss map (known-truth data, voltage replay, parameter-error figures and the true-versus-estimated table are off the page, files retained). Stage 2 comes from the Thesis PROGRESS entries of 20 Nov (d, e) and 21 Nov (a), with `figures/3_pcdnn_test/test_error_vs_true.png` as `synthetic-stage2-test-errors.webp`. Stage 3 is named as underway without numbers, because its results are meant for a conference paper; add them only if Israel asks.
+- `scripts/check_autoplay.mjs` fails on the `location` redirect block that the 19 November restructure added to `site.js`; this predates the update and was not changed.
