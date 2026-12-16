@@ -95,7 +95,10 @@
 .cell-design-media .wide-figure {
   padding: clamp(12px, 1.5vw, 18px);
 }
-.cell-design-media img {
+.cell-design-media img,
+.cell-design-media video {
+  display: block;
+  width: 100%;
   height: clamp(210px, 29vw, 340px);
   object-fit: contain;
   background: var(--paper);
@@ -103,7 +106,8 @@
 @media (max-width: 860px) {
   .cell-design-media { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .cell-design-media figure:first-child { grid-column: 1 / -1; }
-  .cell-design-media img { height: auto; }
+  .cell-design-media img,
+  .cell-design-media video { height: auto; }
 }
 @media (max-width: 480px) {
   .cell-design-media { grid-template-columns: 1fr; }
